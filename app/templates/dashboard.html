@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block Title %}Dashboard - Tabletop Platform{% endblock %}
+
+{% block content %}
+
+    <h2>Your Dashboard</h2>
+    <p>Welcome back, {{current_user.username}}</p>
+
+    <section>
+        <h3>Your Characthers</h3>
+        <p>Your caracthers will appear here</p>
+    </section>
+
+    <section>
+        <h3>Your Campaigns</h3>
+        <p>Your campaigns will appear here</p>
+    </section>
+
+    <section>
+        <h3>Quick Actions</h3>
+        <ul>
+            <li><a href="#">Create a Characther</a></li>
+            <li><a href="#">Create a Campaign</a></li>
+            <li><a href="#">Browse rulesets</a></li>
+        </ul>
+    </section>
+
+
+
+{% endblock %}

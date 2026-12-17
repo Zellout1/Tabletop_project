@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Account - Tabletop Platform {% endblock %}
+
+{% block content %}
+
+    <h1>Welcome, {{current_user.username}}</h1>
+
+    <p>You are sucseffuly logged in</p>
+
+    <form method="post" action="{{url_for('auth.logout')}}">
+        {% include "includes/csrf.html" %}
+        <button type="submit">Log Out</button>
+    </form>
+
+{% endblock %}
