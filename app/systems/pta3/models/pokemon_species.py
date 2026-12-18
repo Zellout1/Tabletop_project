@@ -15,7 +15,7 @@ class PokemonSpecies(db.Model):
             name="check_pokemon_species_form_type"
         ),
         db.CheckConstraint(
-            "stage IS NULL OR stage > 0",
+            "stage > 0",
             name="check_pokemon_species_stage_positive"
         ),
     )
@@ -50,5 +50,7 @@ class PokemonSpecies(db.Model):
 
 
     #Relationships
-    family = db.relationship("PokemonFamily", back_populates="spices")
+    family = db.relationship("PokemonFamily", back_populates="species")
     base_species = db.relationship("PokemonSpecies", remote_side=[id], backref=db.backref("alternate_forms"))
+    types =  db.relationship("PokemonSpeciesType", back_populates="species", uselist=False, cascade="all, delete-orphan")
+    

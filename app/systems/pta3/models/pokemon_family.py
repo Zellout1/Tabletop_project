@@ -25,4 +25,4 @@ class PokemonFamily(db.Model):
 
     #Relationships
     ruleset = db.relationship("Ruleset")
-    spices = db.relationship("PokemonSpecies", back_populates="family")
+    species = db.relationship("PokemonSpecies", back_populates="family")
