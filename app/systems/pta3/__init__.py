@@ -1,0 +1,1 @@
+from app.systems.pta3.models import PokemonFamily, PokemonSpecies

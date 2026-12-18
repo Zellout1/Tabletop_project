@@ -28,4 +28,6 @@ class User(db.Model, UserMixin):
 
     owned_content_entries = db.relationship("ContentEntry", foreign_keys="ContentEntry.owner_id", back_populates="owner")
     created_content_entries = db.relationship("ContentEntry", foreign_keys="ContentEntry.created_by_id",  back_populates="creator")
+
+    created_content_versions = db.relationship("ContentVersion", back_populates="creator")
     

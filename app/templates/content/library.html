@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Content Library - Tabletop Platform {% endblock %}
+
+{% block content %}
+    <h2>Content Library</h2>
+
+    <p>Browse and manage tabletop content.</p>
+
+    <section>
+        <h3>Available Content</h3>
+        <div id="content-list" data-api-url="{{url_for('api_v1.list_content')}}" aria-live="polite">
+            <p>Loading Content...</p>
+        </div>
+    </section>
+
+
+    <script src="{{url_for('static', filename='js/content/library.js')}}" defer></script>
+    
+
+{% endblock %}

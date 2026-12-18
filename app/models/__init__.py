@@ -5,3 +5,4 @@ from app.models.campaign_membership import CampaignMembership
 from app.models.character import Character
 from app.models.content_source import ContentSource
 from app.models.content_entry import ContentEntry
+from app.models.content_version import ContentVersion

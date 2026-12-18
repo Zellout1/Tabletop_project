@@ -56,3 +56,6 @@ class ContentEntry(db.Model):
     creator = db.relationship("User", foreign_keys=[created_by_id], back_populates="created_content_entries")
     ruleset = db.relationship("Ruleset", back_populates="content_entries")
 
+    versions = db.relationship("ContentVersion", back_populates="entry", order_by="ContentVersion.version_number", cascade="all, delete-orphan")
+    
+

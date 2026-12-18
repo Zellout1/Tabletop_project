@@ -20,14 +20,24 @@ def create_app(test_config=None):
     login_manager.init_app(app)
     login_manager.login_view = "auth.login"
 
-    from app.models import User, Ruleset, Campaign, CampaignMembership, Character, ContentSource, ContentEntry
-    from app.routes import auth_bp, dashboard_bp
+    from app.models import User, Ruleset, Campaign, CampaignMembership, Character, ContentSource, ContentEntry, ContentVersion
+    from app.systems import PokemonSpecies, PokemonFamily
+    
+    
 
     @login_manager.user_loader
     def load_user(user_id):
         return db.session.get(User, int(user_id))
 
+    #Routes Blueprints
+    from app.routes import auth_bp, dashboard_bp, content_bp
     app.register_blueprint(auth_bp)
     app.register_blueprint(dashboard_bp)
+    app.register_blueprint(content_bp)
+
+    #API Blueprints
+    from app.api import api_v1
+    app.register_blueprint(api_v1)
+
 
     return app
