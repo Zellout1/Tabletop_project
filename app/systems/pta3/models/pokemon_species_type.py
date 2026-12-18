@@ -17,5 +17,5 @@ class PokemonSpeciesType(db.Model):
 
     #Relationships
     species =  db.relationship("PokemonSpecies", back_populates="types")
-    primary_type = db.relationship("PokemonType", foreign_keys=["type_1"])
-    secondary_type = db.relationship("PokemonType", foreign_keys=["type_2"])
+    primary_type = db.relationship("PokemonType", foreign_keys=[type_1])
+    secondary_type = db.relationship("PokemonType", foreign_keys=[type_2])

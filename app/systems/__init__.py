@@ -1,1 +1,1 @@
-from app.systems.pta3 import PokemonFamily, PokemonSpecies
+from app.systems.pta3 import PokemonFamily, PokemonSpecies, PokemonSpeciesType
