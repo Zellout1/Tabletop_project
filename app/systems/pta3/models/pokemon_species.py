@@ -18,6 +18,10 @@ class PokemonSpecies(db.Model):
             "stage > 0",
             name="check_pokemon_species_stage_positive"
         ),
+        db.CheckConstraint(
+            "national_dex_number > 0 OR national_dex_number IS NULL",
+            name="check_pokemon_national_dex_number_positive"
+        ),
     )
 
 
@@ -25,10 +29,12 @@ class PokemonSpecies(db.Model):
 
     content_version_id = db.Column(db.Integer, db.ForeignKey("content_versions.id"), nullable=False, unique=True)
 
+
     #Identity
     family_id = db.Column(db.Integer, db.ForeignKey("pokemon_families.id"), nullable=False)
     base_species_id = db.Column(db.Integer, db.ForeignKey("pokemon_species.id"), nullable=True)
     form_type = db.Column(db.String(20), nullable=False, default="base")
+    national_dex_number = db.Column(db.Integer, nullable=True, index=True)
 
     stage = db.Column(db.Integer, nullable=False)
 
@@ -46,11 +52,14 @@ class PokemonSpecies(db.Model):
 
     egg_hatch_rate = db.Column(db.String(50), nullable=True)
     diet = db.Column(db.String(50), nullable=True)
-    rarity = db.Column(db.String(50), nullable=True)
+    
 
 
     #Relationships
     family = db.relationship("PokemonFamily", back_populates="species")
     base_species = db.relationship("PokemonSpecies", remote_side=[id], backref=db.backref("alternate_forms"))
     types =  db.relationship("PokemonSpeciesType", back_populates="species", uselist=False, cascade="all, delete-orphan")
+
+    evolutions = db.relationship("PokemonEvolution", foreign_keys="PokemonEvolution.from_species_id", back_populates="from_species")
+    evolved_from = db.relationship("PokemonEvolution", foreign_keys="PokemonEvolution.to_species_id", back_populates="to_species")
     
