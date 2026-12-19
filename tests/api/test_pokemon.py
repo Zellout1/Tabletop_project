@@ -2,7 +2,7 @@
 import pytest
 
 from app.models import Ruleset
-from app.systems.pta3.seed import seed_bulbasaur
+
 
 
 
@@ -13,16 +13,7 @@ def login(client, user):
         session["_fresh"] = True
 
 
-@pytest.fixture
-def bulbasaur(session):
-    ruleset = Ruleset(
-        key="pta3",
-        name="Pokémon Tabletop Adventures 3"
-    )
-    session.add(ruleset)
-    session.commit()
 
-    return seed_bulbasaur()
 
 
 

@@ -3,6 +3,7 @@ import pytest
 from datetime import datetime, timezone
 
 from app.models import ContentEntry, Ruleset
+from tests.helpers import create_content_entry
 
 
 def login(client, user):
@@ -13,22 +14,6 @@ def login(client, user):
 
 
 
-
-def create_content(session, ruleset, name, owner_id=None, archived_at=None):
-    #Create a content enntry for testing
-    entry = ContentEntry(
-        name = name,
-        slug = name.lower().replace(" ","-"),
-        content_type = "test",
-        ruleset_id = ruleset.id,
-        owner_id = owner_id,
-        archived_at = archived_at
-    )
-
-    session.add(entry)
-    session.commit()
-
-    return entry
 
 def test_content_requires_authentichation(app):
     client = app.test_client()
@@ -41,7 +26,7 @@ def test_content_returns_own_entries(app, user, ruleset, session):
     client = app.test_client()
     login(client, user)
 
-    entry = create_content(
+    entry = create_content_entry(
         session,
         ruleset,
         "My Content",
@@ -61,7 +46,7 @@ def test_content_returns_system_entries(app, user, ruleset, session):
     client = app.test_client()
     login(client, user)
 
-    entry = create_content(
+    entry = create_content_entry(
         session,
         ruleset,
         "System Content",
@@ -81,7 +66,7 @@ def test_content_does_not_return_other_users_entries(app, user, second_user, rul
     client = app.test_client()
     login(client, user)
 
-    entry = create_content(
+    entry = create_content_entry(
         session,
         ruleset,
         "Someone Elses Content",
@@ -100,7 +85,7 @@ def test_content_does_not_return_archived_content(app, user, ruleset, session):
     client = app.test_client()
     login(client, user)
 
-    entry = create_content(
+    entry = create_content_entry(
         session,
         ruleset,
         "Archived Content",

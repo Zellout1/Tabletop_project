@@ -6,4 +6,3 @@ from app.models.character import Character
 from app.models.content_source import ContentSource
 from app.models.content_entry import ContentEntry
 from app.models.content_version import ContentVersion
-import app.systems.pta3.models

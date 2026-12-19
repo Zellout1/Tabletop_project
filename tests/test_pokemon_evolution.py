@@ -1,10 +1,10 @@
 from app.models import ContentEntry, ContentVersion
 from app.systems.pta3.models import PokemonFamily, PokemonEvolution, PokemonSpecies
-from tests.helpers import create_content, create_content_version
+from tests.helpers import create_content_entry, create_content_version
 
 
 def create_test_species(session, family, name, slug, stage):
-    entry = create_content(session, family.ruleset, name)
+    entry = create_content_entry(session, family.ruleset, name)
 
     version = create_content_version(session, entry, 1)
 

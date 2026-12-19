@@ -62,4 +62,6 @@ class PokemonSpecies(db.Model):
 
     evolutions = db.relationship("PokemonEvolution", foreign_keys="PokemonEvolution.from_species_id", back_populates="from_species")
     evolved_from = db.relationship("PokemonEvolution", foreign_keys="PokemonEvolution.to_species_id", back_populates="to_species")
+
+    species_moves =  db.relationship("PokemonSpeciesMove", back_populates="species", cascade="all, delete-orphan")
     

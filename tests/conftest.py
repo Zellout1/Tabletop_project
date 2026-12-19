@@ -7,6 +7,7 @@ from sqlalchemy import URL
 from app import create_app
 from app.extensions import db
 from app.models import User, Ruleset
+from app.systems.pta3.seed import seed_bulbasaur
 
 
 
@@ -39,7 +40,16 @@ def app():
 
         db.drop_all()
 
+@pytest.fixture
+def bulbasaur(session):
+    ruleset = Ruleset(
+        key="pta3",
+        name="Pokémon Tabletop Adventures 3"
+    )
+    session.add(ruleset)
+    session.commit()
 
+    return seed_bulbasaur()
 
 @pytest.fixture
 def session(app):
