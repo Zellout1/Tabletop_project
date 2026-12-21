@@ -36,7 +36,7 @@ def test_species_can_have_multiple_moves(session, bulbasaur, ruleset):
     assert len(bulbasaur.species_moves) == 2
     assert bulbasaur.species_moves[0].pokemon_move is tackle
 
-def test_same_move_in_diffrent_categories(session, bulbasaur, ruleset):
+def test_same_move_in_different_categories(session, bulbasaur, ruleset):
     grass = PokemonType.query.filter_by(type_="Grass").first()
     tackle = create_test_move(session, ruleset, "Tackle", grass)
 
@@ -75,7 +75,7 @@ def test_duplication_prevention(session, bulbasaur, ruleset):
         session.flush()
 
 
-def test_inalid_categories(session, bulbasaur, ruleset):
+def test_invalid_categories(session, bulbasaur, ruleset):
     grass = PokemonType.query.filter_by(type_="Grass").first()
     tackle = create_test_move(session, ruleset, "Tackle", grass)
 

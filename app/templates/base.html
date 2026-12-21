@@ -5,8 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{% block title %} Tabletop Platform {% endblock %}</title>
+
+    {% block styles %}
+    {% endblock %}
+
 </head>
-<body>
+<body class={% block body_class %}{% endblock %}>
+    {%block site_header %}
+        
     
     <header>
         <h1>Tabletop Platform</h1>
@@ -34,16 +40,20 @@
         </nav>
     </header>
 
-    <main>
+    <main {%block  main_class%}main-content{% endblock %}>
         {% with messages = get_flashed_messages() %}
             {% for message in messages %}
                 <p>{{ message }}</p>
             {% endfor %}
         {% endwith %}
+    {% endblock %}
 
         {% block content %}
         {% endblock %}
     </main>
+
+    {%block scripts %}
+    {% endblock %}
 </body>
 
 

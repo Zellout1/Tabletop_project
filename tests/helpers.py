@@ -1,24 +1,24 @@
 from app.models import ContentEntry, ContentVersion
-from app.systems.pta3.models import PokemonSpecies, PokemonMove
+from app.systems.pta3.models import PokemonSpecies, PokemonMove, PokemonFamily
 
 
 
 
 
 
-def create_content_entry(session, ruleset, name, owner_id=None, archived_at=None):
-    #Create a content enntry for testing
+def create_content_entry(session, ruleset, name, content_type="test", owner_id=None, archived_at=None):
+    #Create a content entry for testing
     entry = ContentEntry(
         name = name,
         slug = name.lower().replace(" ","-"),
-        content_type = "test",
+        content_type = content_type,
         ruleset_id = ruleset.id,
         owner_id = owner_id,
         archived_at = archived_at
     )
 
     session.add(entry)
-    session.commit()
+    session.flush()
 
     return entry
 
@@ -28,6 +28,7 @@ def create_content_version(session, entry, version_number=1, user=None, change_s
         entry = entry,
         version_number=version_number,
         created_by=user.id if user else None,
+        change_summary=change_summary
     )
 
     session.add(version)
@@ -36,16 +37,13 @@ def create_content_version(session, entry, version_number=1, user=None, change_s
     return version
 
 
-def create_test_species(session, family, name, slug, stage):
-    entry = create_content_entry(session, family.ruleset, name)
-
-    version = create_content_version(session, entry, 1)
+def create_test_species(session, family, stage, version, hp):
 
     species = PokemonSpecies(
         content_version_id=version.id,
         family=family,
         stage=stage,
-        hp=30,
+        hp=hp,
         attack=5,
         defense=3,
         special_attack=6,
@@ -59,7 +57,7 @@ def create_test_species(session, family, name, slug, stage):
     return species
 
 def create_test_move(session, ruleset, name, pokemon_type):
-    entry = create_content_entry(session, ruleset, name)
+    entry = create_content_entry(session, ruleset, name, "pokemon_move")
 
     version = create_content_version(session, entry, 1)
 
@@ -78,3 +76,12 @@ def create_test_move(session, ruleset, name, pokemon_type):
 
     return move
 
+
+def create_pokemon_test_family(ruleset, name, rarity="rare"):
+    family = PokemonFamily(
+        ruleset=ruleset,
+        name=name,
+        slug=name.strip().replace(" ","_"),
+        rarity="rare"
+    )
+    return family

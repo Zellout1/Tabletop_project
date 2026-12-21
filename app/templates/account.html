@@ -5,7 +5,7 @@
 
     <h1>Welcome, {{current_user.username}}</h1>
 
-    <p>You are sucseffuly logged in</p>
+    <p>You are successfully logged in</p>
 
     <form method="post" action="{{url_for('auth.logout')}}">
         {% include "includes/csrf.html" %}

@@ -1,29 +1,9 @@
 from app.models import ContentEntry, ContentVersion
 from app.systems.pta3.models import PokemonFamily, PokemonEvolution, PokemonSpecies
-from tests.helpers import create_content_entry, create_content_version
+from tests.helpers import create_content_entry, create_content_version, create_test_species
 
 
-def create_test_species(session, family, name, slug, stage):
-    entry = create_content_entry(session, family.ruleset, name)
 
-    version = create_content_version(session, entry, 1)
-
-    species = PokemonSpecies(
-        content_version_id=version.id,
-        family=family,
-        stage=stage,
-        hp=30,
-        attack=5,
-        defense=3,
-        special_attack=6,
-        special_defense=8,
-        speed=9
-    )
-
-    session.add(species)
-    session.flush()
-
-    return species
 
 def test_family_relationship(session, ruleset):
     family = PokemonFamily(
@@ -36,12 +16,19 @@ def test_family_relationship(session, ruleset):
     session.add(family)
     session.flush()
 
-    bulbasaur = create_test_species(session, family, "Bulbasaur", "bulbasaur", 1)
+    entry = create_content_entry(session, ruleset, "Bulbasaur", "pokemon_species")
+    version = create_content_version(session, entry, 1)
+    bulbasaur = create_test_species(session, family, 1, version, 30)
+    
 
-    ivysaur = create_test_species(session, family, "Ivysaur", "ivysaur", 1)
+    entry = create_content_entry(session, ruleset, "Ivysaur", "pokemon_species")
+    version = create_content_version(session, entry, 1)
+    ivysaur = create_test_species(session, family, 1, version, 30)
 
-    venosaur = create_test_species(session, family, "Venosaur", "venosaur", 1)
-
+    entry = create_content_entry(session, ruleset, "Venosaur", "pokemon_species")
+    version = create_content_version(session, entry, 1)
+    venosaur = create_test_species(session, family, 1, version, 30)
+   
     
     session.add_all([
         PokemonEvolution(

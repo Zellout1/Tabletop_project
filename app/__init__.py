@@ -35,6 +35,10 @@ def create_app(test_config=None):
     app.register_blueprint(dashboard_bp)
     app.register_blueprint(content_bp)
 
+    #Systems Blueprints
+    from app.systems.pta3.routes import pta3_bp
+    app.register_blueprint(pta3_bp, url_prefix="/pta3")
+
     #API Blueprints
     from app.api import api_v1
     app.register_blueprint(api_v1)

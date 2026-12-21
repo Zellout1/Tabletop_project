@@ -1,0 +1,121 @@
+{%extends "base.html" %}
+
+{%block title %}PTA 3 Pokédex{% endblock %}
+
+{%block styles %}
+    <link rel="stylesheet" href="{{url_for('pta3.static', filename='css/pokedex.css')}}">
+    
+{% endblock %}
+
+{%block body_class %}pta3-pokedex-body{% endblock %}
+
+{% block site_header %}{% endblock %}
+
+{%block content %}
+    <section class="pokedex-page" aria-labelledby="pokedex-title">
+        <!--Pokedex heading-->
+        <header class="pokedex-heading">
+            <p>Pokémon Tabletop Adventures 3</p>
+            <h1 id="pokedex-title">Pokédex</h1>
+        </header>
+
+        <!--Search-->
+        <form 
+            id="pokedex-search-form"
+            class="pokedex-search"
+            action="{{url_for('pta3.pokedex_page')}}"
+            method="get"
+            role="search"
+        >
+            <label for="pokedex-search-input">Search Pokémon</label>
+
+            <div class="search-controls">
+                <input 
+                    type="search"
+                    id="pokedex-search-input"
+                    name="q"
+                    placeholder="Search by Pokémon name"
+                    autocomplete="off"    
+                >
+
+                <button type="submit" id="pokedex-search-button">Search</button>
+            </div>
+        </form>
+
+        <!--Main Pokedex interface-->
+        <div class="pokedex-layout">
+            <!--Selected Pokemon Preview-->
+            <section class="pokemon-preview" aria-labelledby="preview-heading">
+
+                <h2 id="preview-heading">Selected Pokémon</h2>
+
+                <div class="pokemon-artwork" id="pokemon-artwork">
+                
+                    <div id="pokemon-artwork-placeholder">
+                        Select a Pokémon
+                    </div>
+
+                    <img id="pokemon-sprite" src="" alt="" hidden>
+
+                </div>
+
+                <div class="pokemon-preview-info">
+                    <p id="pokemon-number">#----</p>
+
+                    <h2 id="pokemon-name">No Pokémon selected</h2>
+
+                    <p id="pokemon-family"></p>
+
+                    <div id="pokemon-types" class="pokemon-types" aria-label="Pokémon types"></div>
+                </div>
+            </section>
+
+            <!--Pokemon catalogue-->
+            <section class="pokemon-catalogue" aria-labelledby="catalogue-heading">
+                <div class="catalogue-heading">
+                    <h2 id="catalogue-heading">Pokémon</h2>
+
+                    <p>
+                        Results:
+                        <span id="results-count"></span>
+                    </p>
+                </div>
+
+                <!--Status messages-->
+                <p id="pokedex-status" role=status aria-live="polite">
+                    Pokémon will appear here when the Pokédex loads.
+                </p>
+
+                <!--List to be populated by js-->
+                <ol id="pokemon-list" class="pokemon-list" aria-label="Pokémon catalogue"></ol>
+
+                <!--Pagination-->
+                <nav class="pokedex-pagination" aria-label="Pokédex pagination">
+                    <button type="button" id="previous-page" disabled>Previous</button>
+                    <span id="current-page">Page 1</span>
+                    <button type="button" id="next-page" disabled>Next</button>
+                </nav>
+            </section>
+        </div>
+
+        <!--Catalogue statistics-->
+        <footer class="pokedex-footer">
+            <div class="pokedex-stat">
+                <span>CATALOGUE</span>
+                <span id="total-pokemon">0</span>
+            </div>
+
+            <div class="pokedex-stat">
+                <span>DISPLAYED</span>
+                <span id="displayed-pokemon">0</span>
+            </div>
+
+        </footer>
+
+    </section>
+
+{% endblock %}
+
+{%block scripts %}
+    <script src="{{url_for('pta3.static', filename='js/pokedex.js')}}" type="module"></script>
+{% endblock %}
