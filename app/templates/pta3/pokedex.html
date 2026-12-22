@@ -12,7 +12,7 @@
 {% block site_header %}{% endblock %}
 
 {%block content %}
-    <section class="pokedex-page" aria-labelledby="pokedex-title">
+    <section id="pokedex-page" class="pokedex-page" aria-labelledby="pokedex-title" data-detail-url="{{url_for('pta3.pokemon_detail_page', slug='__slug__')}}">
         <!--Pokedex heading-->
         <header class="pokedex-heading">
             <p>Pokémon Tabletop Adventures 3</p>
@@ -67,6 +67,8 @@
                     <p id="pokemon-family"></p>
 
                     <div id="pokemon-types" class="pokemon-types" aria-label="Pokémon types"></div>
+
+                    <a id="pokemon-detail-link" href="#" hidden></a>
                 </div>
             </section>
 

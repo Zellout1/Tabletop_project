@@ -53,9 +53,6 @@ class PokemonSpecies(db.Model):
     egg_hatch_rate = db.Column(db.String(50), nullable=True)
     diet = db.Column(db.String(50), nullable=True)
 
-    #Artwork
-    
-    
 
 
     #Relationships

@@ -478,6 +478,31 @@ body > main {
     border: 2px solid #b9ad83;
 }
 
+.pokemon-entry-sprite{
+    width: 48px;
+    height: 48px;
+
+    flex: 0 0 48px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.pokemon-entry-sprite img{
+    display: block;
+
+    width: 90px;
+    height: 90px;
+
+    max-width: none;
+
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
 .pokemon-entry-select {
     display: flex;
     align-items: center;
@@ -540,4 +565,73 @@ body > main {
     color: white;
     font-weight: bold;
     font-size: 0.85rem;
+}
+
+
+
+/* =========================================
+   POKEMON DETAIL PAGE
+========================================= */
+
+.pokemon-detail-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.pokemon-detail-artwork {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 280px;
+    margin: 20px 0;
+}
+
+.pokemon-detail-artwork img {
+    display: block;
+    max-width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+}
+
+.pokemon-stats-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.pokemon-stats-table th,
+.pokemon-stats-table td {
+    padding: 8px;
+    border: 1px solid var(--pta3-blue-dark);
+    text-align: left;
+}
+
+.pokemon-stats-table th {
+    background: var(--pta3-blue-light);
+}
+
+.pokemon-biology {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pokemon-biology > div {
+    padding: 10px;
+    background: var(--pta3-entry-default);
+    border: 1px solid var(--pta3-blue-dark);
+}
+
+.pokemon-biology dt {
+    font-weight: bold;
+}
+
+.pokemon-biology dd {
+    margin: 4px 0 0;
+}
+
+.is-error {
+    color: #b00020;
 }

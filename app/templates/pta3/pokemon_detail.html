@@ -2,22 +2,135 @@
 
 {%block title %}Pokémon Details | PTA3 Pokédex{% endblock %}
 
+{%block styles %}
+        <link rel="stylesheet" href="{{url_for('pta3.static', filename='css/pokedex.css')}}">
+{% endblock %}
+
+{%block site_header %}{% endblock %}
+
+{%block body_class %}pta3-pokedex-body{% endblock %}
 
 {%block content %}
-    <div class="pokedex_detail">
-        <a href="{{url_for('pta3.pokedex_page')}}">← Back to Pokédex</a>
 
-        <h1>Pokémon Details</h1>
+<section class="pokemon-detail-page" id="pokemon-detail-page" data-pokemon-slug="{{slug}}">
+    <a href="{{url_for('pta3.pokedex_page')}}">← Back to Pokédex</a>
 
-        <div id="pokemon-details">
-            <p>Loading Pokémon....</p>
-        </div>
-    </div>
+    <p id="pokemon-detail-status" role="status" aria-live="polite">Loading Pokémon</p>
+
+    <article id="pokemon-detail-content" hidden>
+        <!--Pokemon identity-->
+        <header class="pokemon-detail-header">
+            <p id="pokemon-detail-number"></p>
+            <p id="pokemon-detail-name"></p>
+            <p id="pokemon-detail-family"></p>
+
+            <div id="pokemon-detail-types" class="pokemon-detail-types" aria-label="Pokemon Types"></div>
+        </header>
+
+        <!--Pokemon artwork-->
+        <figure class="pokemon-detail-artwork">
+            <img id="pokemon-detail-image" src="" alt="" hidden>
+        </figure>
+
+        <!--Pokemon Stats-->
+        <section aria-lebledby="pokemon-stats-heading">
+            <h2 class="pokemon-stats-table">Base Statistics</h2>
+
+            <table class="pokemon-stats-table">
+                <tbody>
+
+                    <tr>
+                        <th scope="row">HP</th>
+                        <td id="stat-hp">---</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Attack</th>
+                        <td id="stat-attack">---</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Defense</th>
+                        <td id="stat-defense">---</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Special Attack</th>
+                        <td id="stat-special-attack">---</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Special Defense</th>
+                        <td id="stat-special-defense">---</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Speed</th>
+                        <td id="stat-speed">---</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </section>
+
+        <!--Pokemon Biology-->
+        <section aria-labeledby="pokemon-biology-heading">
+            <h2 id="pokemon-biology-heading">Biology and Classification</h2>
+
+            <dl class="pokemon-biology">
+            
+                <div>
+                    <dt>Family</dt>
+                    <dd id="biology-family">---</dd>
+                </div>
+
+                <div>
+                    <dt>Form</dt>
+                    <dd id="biology-form">---</dd>
+                </div>
+
+                <div>
+                    <dt>Evolutionary Stage</dt>
+                    <dd id="biology-stage">---</dd>
+                </div>
+
+                <div>
+                    <dt>Size</dt>
+                    <dd id="biology-size">---</dd>
+                </div>
+
+                <div>
+                    <dt>Weight</dt>
+                    <dd id="biology-weight">---</dd>
+                </div>
+
+                <div>
+                    <dt>Egg Hatch Rate</dt>
+                    <dd id="biology-egg-hatch-rate">---</dd>
+                </div>
+
+                <div>
+                    <dt>Diet</dt>
+                    <dd id="biology-diet">---</dd>
+                </div>
+
+                <div>
+                    <dt>Rarity</dt>
+                    <dd id="biology-rarity">---</dd>
+                </div>
+
+            </dl>
+        </section>
+    
+    </article>
+
+</section>
+
 {% endblock %}
 
 
 {%block scripts %}
-    <script>
-    const pokemonSlug = {{slug || tojson}}
+    <script type="module"
+    src="{{url_for('pta3.static', filename='js/pokemon-details.js')}}">
     </script>
 {% endblock %}
